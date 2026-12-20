@@ -1,0 +1,30 @@
+{
+  "seal_utc": "2026-12-15T08:23:50Z",
+  "protocol_sha256": "a059f9e8ac0c352c9a3ee7bc234e4580612acb9a7b7aae9d77e3cc9bd0e33ae1",
+  "note": "ALL Norman19 and Sci-Plex3 prediction arrays generated and SHA-256 sealed BEFORE any target DE outcome computation.",
+  "files": {
+    "norman19_inputs.npz": "754c55f312814977de7f0768347f8a09a79f380fa969778354abaaeebf0844b1",
+    "norman19_suiteF_11.npz": "92c684a90325d6144b4cd1e971a51112e6c95487a3227db981514039b2049a71",
+    "norman19_suiteF_23.npz": "ccf1adca7c9e45b37c27c360865f968c7040c45f17da5ff62305453c62d53dca",
+    "norman19_suiteF_37.npz": "2d2bd73c486cf7522f43ae47ee2d598aa662f089b891b43d9ca91d7a24ec24aa",
+    "norman19_suiteF_53.npz": "e59260197f174e063ca0894919044a5056ed9c1c88cd6a8d38272901c8f24237",
+    "norman19_suiteF_71.npz": "f4b5f7d474f58b1bd45f153db4aac34e8df1b8a79bac659284608aad79531a10",
+    "norman19_suiteI_11.npz": "192bdd7d46a4ee7aa4d9978480532d3404f0b3db0233f9b177d0af3dd6886304",
+    "norman19_suiteI_23.npz": "2544e8f54b1ce86139fbd7eca8281cc3ef2b04361589d5b74baa14a19d91e9c0",
+    "norman19_suiteI_37.npz": "cdf5dc2e96ba94633bbe0bc30a3243ad48e790c0f6c0dfc4efd536ca111c8bf1",
+    "norman19_suiteI_53.npz": "880b774847f993f0a8d70bedd92b056a9a18957e05bab7612b0333b7bf9dd87a",
+    "norman19_suiteI_71.npz": "262a02e5159d24b5c4b80bb342e316aa693d3a82aa3360db938fc87e16a39a93",
+    "sciplex3_inputs.npz": "5349ad384a8e05a2f73dd7b52fa12baaab54735b352d0c5e2b2daee7dc208088",
+    "sciplex3_suiteF_11.npz": "fd577ce583a7f098bc4c74edbbb769d559dc6b6baa6bb752a127a897559ced26",
+    "sciplex3_suiteF_23.npz": "7dfada53edb063906dcc664370084e103a9a375073d3a749b6d59edb5ae78da3",
+    "sciplex3_suiteF_37.npz": "75d31e8c0e38f1d3d228da11d455bac7c419063d65eca1a04f2e4cb445d83ddb",
+    "sciplex3_suiteF_53.npz": "fabf6d6ed9b279767f0da87c0ad7113394546659e201ebb8c64fd80d0010a367",
+    "sciplex3_suiteF_71.npz": "641e73a0e75b3ac20ab36fb4723d39224757261e1f4e094ae1d0dd6808862c05",
+    "sciplex3_suiteI_11.npz": "9a1a9816b26c836aee317a48880f6b5f340a728c14e97133f810f4e240e95e2f",
+    "sciplex3_suiteI_23.npz": "16f68f948d619bed2f5bbb0710ad0e75d16df0e3d44601f0be27c3b711e0bafa",
+    "sciplex3_suiteI_37.npz": "5e2ee7f6517546d9567bb6f0e426e8ab0688f52d92c9b9dcaac5ab775b3818a4",
+    "sciplex3_suiteI_53.npz": "54c512813ef9bb7d4743884f58f0240eeb176aa20cc1aaba30492d3d4f96aab8",
+    "sciplex3_suiteI_71.npz": "be40f16c7a28edf808807834c4aeda6ec4e2857c34088b1c9d499a85ee60379c"
+  },
+  "seal_complete_utc": "2026-12-15T08:25:11Z"
+}

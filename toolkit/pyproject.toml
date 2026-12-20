@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vc-budget-eval"
+version = "0.1.0"
+description = "Model-agnostic budget-aware evaluation, Brier-vs-ranking decomposition (Prop. 2.2 / Cor. 2.3), and leak-guarded model-selection regret auditing for binary differential-expression forecasts."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["vc_budget_eval*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

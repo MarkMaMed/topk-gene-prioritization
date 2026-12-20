@@ -1,0 +1,189 @@
+raw_drug_name,normalized_name,chembl_id,max_dose_nM,n_A549_24h,n_K562_24h,n_MCF7_24h,status,matched_tahoe_compounds,split
+(+)-JQ1,jq1,,10000.0,223,144,525,retained,,E
+2-Methoxyestradiol (2-MeOE2),2methoxyestradiol,CHEMBL299613,10000.0,166,83,322,retained,,S
+A-366,a366,CHEMBL84617,10000.0,281,260,453,retained,,E
+ABT-737,abt737,CHEMBL376408,10000.0,159,207,379,retained,,E
+AC480 (BMS-599626),ac480,CHEMBL1645462,10000.0,237,188,371,retained,,E
+AG-14361,ag14361,CHEMBL65892,10000.0,233,220,493,retained,,E
+AG-490 (Tyrphostin B42),ag490,CHEMBL1257042,10000.0,212,254,512,retained,,E
+AICAR (Acadesine),aicar,CHEMBL1551724,10000.0,270,285,414,retained,,S
+AMG-900,amg900,CHEMBL2140408,10000.0,180,213,412,retained,,S
+AR-42,ar42,CHEMBL191482,10000.0,122,104,457,retained,,S
+AT9283,at9283,CHEMBL495727,10000.0,107,87,363,retained,,E
+AZ 960,az960,,10000.0,131,154,279,retained,,S
+AZD1480,azd1480,CHEMBL1231124,10000.0,155,113,252,retained,,S
+Abexinostat (PCI-24781),abexinostat,CHEMBL2103863,10000.0,157,96,536,retained,,E
+Alendronate sodium trihydrate,alendronate,CHEMBL675,10000.0,188,273,323,retained,,S
+Alisertib (MLN8237),alisertib,CHEMBL483158,10000.0,85,125,273,retained,,E
+Altretamine,altretamine,CHEMBL1455,10000.0,243,238,379,excluded_tahoe_symmetric_match,Altretamine,excluded
+Alvespimycin (17-DMAG) HCl,alvespimycin,CHEMBL383824,10000.0,95,122,26,retained,,S
+Aminoglutethimide ,aminoglutethimide,CHEMBL488,10000.0,225,283,537,retained,,E
+Amisulpride,amisulpride,CHEMBL243712,10000.0,229,293,468,retained,,S
+Anacardic Acid,anacardicacid,CHEMBL33778;CHEMBL455368,10000.0,271,228,487,retained,,E
+Andarine,andarine,,10000.0,281,266,518,retained,,S
+Aurora A Inhibitor I,auroraainhibitori,,10000.0,147,171,471,retained,,E
+Avagacestat (BMS-708163),avagacestat,CHEMBL1090771,10000.0,221,203,537,retained,,S
+Azacitidine ,azacitidine,CHEMBL1489,10000.0,170,206,438,retained,,S
+BMS-265246,bms265246,,10000.0,150,214,349,retained,,E
+BMS-536924,bms536924,CHEMBL401930,10000.0,139,222,359,retained,,S
+BMS-754807,bms754807,CHEMBL575448,10000.0,141,205,159,retained,,E
+BMS-911543,bms911543,CHEMBL3545215,10000.0,156,264,543,retained,,S
+BRD4770,brd4770,,10000.0,255,235,502,retained,,S
+Barasertib (AZD1152-HQPA),barasertib,CHEMBL215152,10000.0,115,179,402,retained,,E
+"Baricitinib (LY3009104, INCB028050)",baricitinib,CHEMBL2105759,10000.0,280,261,620,retained,,E
+Belinostat (PXD101),belinostat,CHEMBL408513,10000.0,106,89,510,excluded_tahoe_symmetric_match,Belinostat,excluded
+Bisindolylmaleimide IX (Ro 31-8220 Mesylate),bisindolylmaleimideix,CHEMBL6291,10000.0,24,32,43,retained,,S
+Bosutinib (SKI-606),bosutinib,CHEMBL288441,10000.0,231,63,217,retained,,S
+Busulfan ,busulfan,CHEMBL820,10000.0,230,282,493,excluded_tahoe_symmetric_match,Busulfan,excluded
+CEP-33779,cep33779,CHEMBL2062804,10000.0,250,236,645,retained,,S
+CUDC-101,cudc101,CHEMBL598797,10000.0,157,94,428,retained,,S
+CUDC-907,cudc907,CHEMBL3622533,10000.0,70,57,331,retained,,E
+CYC116,cyc116,CHEMBL482967,10000.0,150,198,345,retained,,E
+Capecitabine ,capecitabine,CHEMBL1773,10000.0,227,318,530,retained,,E
+Carmofur,carmofur,CHEMBL460499,10000.0,160,274,427,retained,,E
+Cediranib (AZD2171),cediranib,CHEMBL491473,10000.0,161,133,317,retained,,S
+Celecoxib,celecoxib,CHEMBL118,10000.0,238,260,481,excluded_tahoe_symmetric_match,Celecoxib,excluded
+"Cerdulatinib (PRT062070, PRT2070)",cerdulatinib,CHEMBL4116008,10000.0,189,226,427,retained,,S
+Cimetidine ,cimetidine,CHEMBL30,10000.0,177,244,414,retained,,E
+Clevudine ,clevudine,CHEMBL458875,10000.0,292,247,488,retained,,S
+Costunolide,costunolide,CHEMBL86416,10000.0,244,273,462,retained,,S
+Crizotinib (PF-02341066),crizotinib,CHEMBL601719,10000.0,118,114,310,excluded_tahoe_symmetric_match,(S)-Crizotinib; Crizotinib (hydrochloride); crizotinib,excluded
+Curcumin,curcumin,CHEMBL116438,10000.0,260,255,512,retained,,S
+Cyclocytidine HCl,cyclocytidine,,10000.0,164,245,248,retained,,E
+Dacinostat (LAQ824),dacinostat,CHEMBL356066,10000.0,108,94,473,retained,,S
+Danusertib (PHA-739358),danusertib,CHEMBL402548,10000.0,116,149,320,retained,,E
+Daphnetin,daphnetin,CHEMBL244948,10000.0,251,200,505,retained,,S
+Dasatinib,dasatinib,CHEMBL1421,10000.0,169,134,264,retained,,E
+Decitabine,decitabine,CHEMBL1201129,10000.0,201,215,454,excluded_tahoe_symmetric_match,Decitabine,excluded
+Disulfiram ,disulfiram,CHEMBL964,10000.0,247,242,449,retained,,S
+Divalproex Sodium,divalproex,CHEMBL2105613,10000.0,171,241,584,retained,,E
+Droxinostat,droxinostat,,10000.0,242,204,532,retained,,S
+EED226,eed226,,10000.0,182,236,589,retained,,E
+ENMD-2076,enmd2076,CHEMBL482968;CHEMBL52885,10000.0,140,169,270,retained,,S
+ENMD-2076 L-(+)-Tartaric acid ,enmd2076ltartaricacid,CHEMBL482968;CHEMBL52885,10000.0,128,172,228,retained,,S
+Ellagic acid,ellagicacid,CHEMBL6246,10000.0,194,277,559,retained,,S
+Entacapone,entacapone,CHEMBL953,10000.0,254,248,524,retained,,S
+Entinostat (MS-275),entinostat,CHEMBL27759,10000.0,213,126,445,retained,,S
+Enzastaurin (LY317615),enzastaurin,CHEMBL300138,10000.0,251,183,516,retained,,E
+Epothilone A,epothilonea,CHEMBL329993,10000.0,118,91,199,retained,,E
+FLLL32,flll32,,10000.0,184,105,405,retained,,S
+Fasudil (HA-1077) HCl,fasudil,CHEMBL38380,10000.0,201,217,669,retained,,S
+"Fedratinib (SAR302503, TG101348)",fedratinib,CHEMBL1287853,10000.0,116,88,208,excluded_tahoe_symmetric_match,Fedratinib (hydrochloride hydrate),excluded
+Filgotinib (GLPG0634),filgotinib,CHEMBL3301607,10000.0,247,246,435,excluded_tahoe_symmetric_match,Filgotinib,excluded
+Flavopiridol HCl,flavopiridol,CHEMBL428690,10000.0,136,29,27,retained,,E
+"Fluorouracil (5-Fluoracil, 5-FU)",fluorouracil,CHEMBL185,10000.0,175,281,375,retained,,E
+Fulvestrant,fulvestrant,CHEMBL1358,10000.0,277,256,423,excluded_tahoe_symmetric_match,Fulvestrant,excluded
+G007-LK,g007lk,,10000.0,178,223,516,retained,,S
+GSK J1,gskj1,CHEMBL4303060,10000.0,247,217,510,retained,,E
+GSK-LSD1 2HCl,gsklsd12hcl,,10000.0,258,234,540,retained,,E
+GSK1070916,gsk1070916,CHEMBL1090479,10000.0,137,172,307,retained,,S
+Gandotinib (LY2784544),gandotinib,CHEMBL2107823,10000.0,172,202,308,retained,,E
+Givinostat (ITF2357),givinostat,CHEMBL1213492,10000.0,148,103,470,retained,,E
+Glesatinib?(MGCD265),glesatinib,CHEMBL3989914,10000.0,180,134,303,retained,,S
+Hesperadin,hesperadin,CHEMBL514409,10000.0,118,140,269,retained,,S
+INO-1001 (3-Aminobenzamide),ino1001,CHEMBL81977;CHEMBL1556,10000.0,220,275,493,retained,,S
+IOX2,iox2,,10000.0,288,271,522,retained,,S
+ITSA-1 (ITSA1),itsa1,,10000.0,218,207,498,retained,,E
+Iniparib (BSI-201),iniparib,CHEMBL1170047,10000.0,138,231,506,retained,,S
+Ivosidenib (AG-120),ivosidenib,CHEMBL3989958,10000.0,146,229,356,retained,,E
+JNJ-26854165 (Serdemetan),jnj26854165,CHEMBL2137530,10000.0,225,251,325,retained,,E
+JNJ-7706621,jnj7706621,CHEMBL191003,10000.0,116,100,444,retained,,S
+KW-2449,kw2449,CHEMBL1908397,10000.0,119,174,309,retained,,E
+Ki16425,ki16425,,10000.0,230,218,515,retained,,S
+Ki8751,ki8751,,10000.0,263,187,346,retained,,S
+Lapatinib (GW-572016) Ditosylate,lapatinibditosylate,CHEMBL554,10000.0,134,203,206,excluded_tahoe_symmetric_match,Lapatinib ditosylate,excluded
+Lenalidomide (CC-5013),lenalidomide,CHEMBL848,10000.0,175,276,447,excluded_tahoe_symmetric_match,Lenalidomide (hemihydrate),excluded
+Linifanib (ABT-869),linifanib,CHEMBL223360,10000.0,235,269,291,retained,,E
+Lomustine ,lomustine,CHEMBL514,10000.0,216,219,452,retained,,S
+"Luminespib (AUY-922, NVP-AUY922)",luminespib,CHEMBL252164,10000.0,201,102,170,retained,,E
+M344,m344,CHEMBL4650286;CHEMBL3545320,10000.0,165,80,450,retained,,S
+MC1568,mc1568,,10000.0,162,261,554,retained,,E
+MK-0752,mk0752,CHEMBL4205422,10000.0,260,251,386,retained,,E
+MK-5108 (VX-689),mk5108,CHEMBL3182444,10000.0,140,75,346,retained,,E
+MLN8054,mln8054,CHEMBL259084,10000.0,128,205,460,retained,,S
+Maraviroc,maraviroc,CHEMBL1201187,10000.0,273,216,498,retained,,E
+Meprednisone,meprednisone,CHEMBL1201148,10000.0,236,314,509,retained,,S
+Mercaptopurine (6-MP),mercaptopurine,CHEMBL1200751;CHEMBL1425,10000.0,159,179,181,retained,,E
+Mesna ,mesna,CHEMBL1098319;CHEMBL975,10000.0,244,287,425,retained,,E
+Mocetinostat (MGCD0103),mocetinostat,CHEMBL272980,10000.0,146,86,272,retained,,S
+Momelotinib (CYT387),momelotinib,CHEMBL1078178,10000.0,151,184,287,retained,,S
+Motesanib Diphosphate (AMG-706),motesanibdiphosphate,CHEMBL572881,10000.0,264,242,427,retained,,S
+NVP-BSK805 2HCl,nvpbsk8052hcl,,10000.0,228,165,532,retained,,E
+Navitoclax (ABT-263),navitoclax,CHEMBL443684,10000.0,140,61,248,retained,,E
+Nilotinib (AMN-107),nilotinib,CHEMBL255863,10000.0,214,169,444,retained,,E
+Nintedanib (BIBF 1120),nintedanib,CHEMBL502835,10000.0,191,97,217,retained,,S
+Obatoclax Mesylate (GX15-070),obatoclax,CHEMBL408194,10000.0,199,113,201,retained,,S
+Ofloxacin,ofloxacin,CHEMBL4,10000.0,188,267,567,retained,,E
+PCI-34051,pci34051,,10000.0,149,196,362,retained,,S
+PD173074,pd173074,CHEMBL189584,10000.0,235,249,371,retained,,S
+PD98059,pd98059,CHEMBL35482,10000.0,255,255,542,retained,,E
+PF-3845,pf3845,CHEMBL1651524,10000.0,233,247,505,retained,,S
+PF-573228,pf573228,,10000.0,175,223,299,retained,,E
+PFI-1 (PF-6405761),pfi1,,10000.0,180,145,524,retained,,E
+PHA-680632,pha680632,CHEMBL363160,10000.0,148,114,242,retained,,E
+PJ34,pj34,CHEMBL3233481;CHEMBL372303,10000.0,213,200,461,retained,,S
+Panobinostat (LBH589),panobinostat,CHEMBL483254,10000.0,139,83,561,excluded_tahoe_symmetric_match,Panobinostat,excluded
+"Patupilone (EPO906, Epothilone B)",patupilone,CHEMBL94657,10000.0,197,88,214,retained,,E
+Pelitinib (EKB-569),pelitinib,CHEMBL607707,10000.0,176,112,248,retained,,E
+Pirarubicin,pirarubicin,CHEMBL2354444,10000.0,131,181,233,retained,,S
+Pracinostat (SB939),pracinostat,CHEMBL1851943,10000.0,133,96,521,retained,,E
+Prednisone ,prednisone,CHEMBL635,10000.0,227,257,439,retained,,S
+Quercetin,quercetin,CHEMBL50,10000.0,250,200,464,retained,,E
+Quisinostat (JNJ-26481585) 2HCl,quisinostat2hcl,CHEMBL2105763,10000.0,113,94,492,retained,,E
+RG108,rg108,CHEMBL1201616,10000.0,279,229,563,retained,,E
+Raltitrexed,raltitrexed,CHEMBL225071,10000.0,203,228,367,excluded_tahoe_symmetric_match,Raltitrexed,excluded
+Ramelteon,ramelteon,CHEMBL1218,10000.0,219,278,420,retained,,S
+Regorafenib (BAY 73-4506),regorafenib,CHEMBL1946170,10000.0,130,113,214,excluded_tahoe_symmetric_match,Regorafenib,excluded
+Resminostat,resminostat,CHEMBL4296717,10000.0,179,147,450,retained,,S
+Resveratrol,resveratrol,CHEMBL165,10000.0,188,266,533,excluded_tahoe_symmetric_match,Resveratrol,excluded
+Rigosertib (ON-01910),rigosertib,CHEMBL1241855,10000.0,58,66,138,retained,,E
+"Roscovitine (Seliciclib,CYC202)",roscovitine,CHEMBL14762,10000.0,216,298,370,retained,,S
+Roxadustat (FG-4592),roxadustat,CHEMBL2338329,10000.0,195,274,556,excluded_tahoe_symmetric_match,Roxadustat,excluded
+"Rucaparib (AG-014699,PF-01367338) phosphate",rucaparib,CHEMBL1173055,10000.0,113,225,446,excluded_tahoe_symmetric_match,Rucaparib (phosphate),excluded
+Ruxolitinib (INCB018424),ruxolitinib,CHEMBL1789941,10000.0,212,264,629,retained,,S
+S-Ruxolitinib (INCB018424),sruxolitinib,CHEMBL1789941,10000.0,304,245,514,retained,,E
+S3I-201,s3i201,CHEMBL477936;CHEMBL1156461,10000.0,232,296,479,retained,,S
+SB431542,sb431542,CHEMBL440084,10000.0,262,324,451,retained,,E
+SGI-1776 free base,sgi1776,CHEMBL1952329,10000.0,192,74,301,retained,,E
+SL-327,sl327,CHEMBL261237,10000.0,216,252,369,retained,,E
+SNS-314,sns314,CHEMBL482767,10000.0,158,176,266,retained,,E
+SRT1720 HCl,srt1720,,10000.0,210,131,462,retained,,S
+SRT2104 (GSK2245840),srt2104,CHEMBL4297436,10000.0,195,268,588,retained,,S
+SRT3025 HCl,srt3025,,10000.0,163,213,540,retained,,S
+Selisistat (EX 527),selisistat,,10000.0,210,267,551,retained,,S
+Sirtinol,sirtinol,CHEMBL380797,10000.0,260,295,482,retained,,E
+Sodium Phenylbutyrate,phenylbutyrate,CHEMBL1746,10000.0,281,228,496,retained,,E
+Sorafenib Tosylate,sorafenib,CHEMBL1200485,10000.0,126,119,265,retained,,E
+Streptozotocin (STZ),streptozotocin,CHEMBL1651906,10000.0,204,268,508,retained,,E
+TAK-901,tak901,CHEMBL3544932,10000.0,123,102,125,excluded_tahoe_symmetric_match,TAK-901,excluded
+TG101209,tg101209,,10000.0,141,100,233,retained,,S
+TGX-221,tgx221,,10000.0,230,244,444,retained,,E
+TMP195,tmp195,,10000.0,186,226,468,retained,,S
+Tacedinaline (CI994),tacedinaline,CHEMBL235191,10000.0,238,167,541,retained,,S
+Tanespimycin (17-AAG),tanespimycin,CHEMBL109480,10000.0,103,101,232,retained,,E
+Tazemetostat (EPZ-6438),tazemetostat,CHEMBL3414621,10000.0,203,260,600,retained,,E
+"Temsirolimus (CCI-779, NSC 683864)",temsirolimus,CHEMBL1201182,10000.0,178,158,382,excluded_tahoe_symmetric_match,Temsirolimus,excluded
+Thalidomide,thalidomide,CHEMBL468,10000.0,216,251,472,retained,,E
+Thiotepa,thiotepa,CHEMBL671,10000.0,184,302,430,retained,,S
+Tie2 kinase inhibitor,tie2kinaseinhibitor,,10000.0,284,291,374,retained,,S
+Tofacitinib (CP-690550) Citrate,tofacitinib,CHEMBL221959,10000.0,245,245,545,excluded_tahoe_symmetric_match,Tofacitinib; Tofacitinib (citrate),excluded
+Toremifene Citrate,toremifene,CHEMBL1200675,10000.0,73,181,274,retained,,S
+"Tozasertib (VX-680, MK-0457)",tozasertib,CHEMBL572878,10000.0,159,140,420,retained,,S
+Trametinib (GSK1120212),trametinib,CHEMBL2103875,10000.0,171,196,404,excluded_tahoe_symmetric_match,Trametinib; Trametinib (DMSO_TF solvate),excluded
+Tranylcypromine (2-PCPA) HCl,tranylcypromine,CHEMBL257990;CHEMBL313833;CHEMBL3989843,10000.0,272,259,560,retained,,E
+Triamcinolone Acetonide,triamcinoloneacetonide,CHEMBL1504,10000.0,226,314,516,retained,,E
+Trichostatin A (TSA),trichostatina,CHEMBL99,10000.0,170,96,415,retained,,E
+Tubastatin A HCl,tubastatina,,10000.0,268,235,541,retained,,S
+Tucidinostat (Chidamide),tucidinostat,CHEMBL3621988,10000.0,194,139,436,excluded_tahoe_symmetric_match,Tucidinostat,excluded
+UNC0379,unc0379,,10000.0,169,197,288,retained,,S
+UNC0631,unc0631,,10000.0,236,243,541,retained,,S
+UNC1999,unc1999,,10000.0,194,221,538,retained,,S
+Valproic acid sodium salt (Sodium valproate),valproicacid,CHEMBL3544989;CHEMBL109,10000.0,286,280,435,retained,,E
+Vandetanib (ZD6474),vandetanib,CHEMBL24828,10000.0,188,110,261,excluded_tahoe_symmetric_match,Vandetanib,excluded
+Veliparib (ABT-888),veliparib,CHEMBL506871,10000.0,247,284,324,retained,,E
+WHI-P154,whip154,CHEMBL473773,10000.0,233,206,500,retained,,E
+WP1066,wp1066,CHEMBL1923234,10000.0,254,235,555,retained,,E
+XAV-939,xav939,,10000.0,196,222,396,retained,,S
+YM155 (Sepantronium Bromide),ym155,CHEMBL1231461;CHEMBL2110734;CHEMBL2105734,10000.0,26,148,25,retained,,E
+ZM 447439,zm447439,CHEMBL202721,10000.0,135,220,350,retained,,S
+Zileuton,zileuton,CHEMBL93,10000.0,217,285,480,excluded_tahoe_symmetric_match,Zileuton,excluded

@@ -1,0 +1,113 @@
+================================================================================
+PAPER08 (IDENT-VC) REVISION R6 — PRE-LOCKED FULL-TRANSCRIPTOME RAW PROTOCOL
+================================================================================
+Status: SEALED PRIOR TO ANY TREATED EXPRESSION ACCESS OR DE OUTCOME COMPUTATION
+Protocol ID: Paper08-R6-EXT-RAW-20261215
+Supersedes for Primary External Validation: Paper08-R6-EXT-20261215 (PerturBench
+processed HVG+top-25-DEG-union releases demoted strictly to sensitivity analysis
+after provenance audit confirmed outcome-dependent gene filtering; original
+r6plan/external_selection_protocol.txt retained unmodified for audit history).
+
+1. OUTCOME-INDEPENDENT FULL-TRANSCRIPTOME SOURCE ARCHIVES
+   Both external studies are reconstructed directly from unmodified Zenodo
+   scPerturb full-transcriptome raw count releases (Zenodo record 10044268,
+   Peidli et al., Nature Methods 2024), with ZERO HVG filtering and ZERO
+   target-DEG gene-set union:
+   A. Study E1 — Norman19-Raw (CRISPRa, K562):
+      - Archive: NormanWeissman2019_filtered.h5ad
+      - Official Zenodo MD5: c870e6967d91c017d9da827bab183cd6 (698,680,199 B)
+      - Full transcriptome: 33,694 genes.
+      - Gene universe: Exact unique gene-symbol intersection with the
+        predetermined 6,020-gene Replogle-Nadig source model axis (A.npz).
+      - Eligibility (metadata-only): single-gene perturbations (nperts == 1,
+        excluding "control" and combinatorial "_"/"+" entries), >= 20 cells,
+        strictly absent from Replogle-Nadig fit U cal (case-insensitive; also
+        checked against current HGNC aliases). Control pool: all cells with
+        perturbation == "control" (11,855 K562 control cells). Context key:
+        "k562".
+      - Deterministic disjoint 50/50 split (Selection S vs Evaluation E):
+        Sort eligible targets by SHA-256("Paper08-R6-RAW-Norman19|" + target):
+        first floor(N/2) in S, remaining ceil(N/2) in E (zero target overlap).
+
+   B. Study E2 — Sci-Plex3-Raw (Multi-line Chemical Screen):
+      - Archive: SrivatsanTrapnell2020_sciplex3.h5ad
+      - Official Zenodo MD5: d1f51b9f8de35ca07638132539da9a99 (2,456,000,986 B)
+      - Full transcriptome: all genes present in the Zenodo release.
+      - Gene universe: Exact unique gene-symbol intersection with the
+        predetermined 6,020-gene Replogle-Nadig source model axis (A.npz).
+      - Dose rule (locked prior to data inspection): retain the highest
+        non-zero drug dose per compound (10,000 nM / 10 uM, or per-compound
+        maximum positive dose) across all three cancer cell lines (A549, K562,
+        MCF7), >= 20 treated cells in EVERY cell line, excluding vehicle/DMSO
+        controls (which form each line's control pool).
+      - Cross-study drug exclusion (symmetric normalization): exclude any drug
+        matching Replogle-Nadig fit U cal OR Tahoe-100M base compound names
+        under a symmetric normalization rule applied identically to BOTH
+        Tahoe-100M and Sci-Plex3: lowercase, strip parenthetical synonyms,
+        strip standard pharmaceutical salt/formulation suffixes (hydrochloride,
+        dihydrochloride, hcl, mesylate, tartrate, citrate, dimaleate, maleate,
+        sesquifumarate, fumarate, sulfate, phosphate, disodium, sodium,
+        potassium, calcium, acetate, trihydrate, dihydrate, monohydrate,
+        hemihydrate, hydrate, tosylate, besylate, succinate, oxalate, nitrate,
+        bromide, chloride, malate, lactate, benzoate, free base), collapse
+        punctuation/whitespace, plus cross-check any ChEMBL/PubChem/SMILES IDs
+        present in archive metadata. Export full excluded/retained audit table
+        to results/sciplex3_raw_drug_manifest.csv.
+      - Context keys: A549 -> "CVCL_0023", K562 -> "k562", MCF7 -> "" (unmatched
+        zero context vector). Equal line weighting across the 3 lines.
+      - Deterministic disjoint 50/50 compound-grouped split (S vs E):
+        Sort eligible drugs by SHA-256("Paper08-R6-RAW-SciPlex3|" + drug):
+        first floor(N_drugs/2) drugs in S (all 3 lines together), remaining
+        ceil(N_drugs/2) drugs in E (all 3 lines together).
+
+2. CANDIDATE MODEL POOLS & PRE-OUTCOME SEALING
+   - Identical frozen source-only Suite F (F-9, F-4, F-2; 5 seeds: 11,23,37,53,71)
+     and independent non-PIE Suite I (I-5, I-4; 5 forecast variants across 3
+     model families: dual L2 ridge, cosine-retrieval on basal ctrl, 2-layer MLP).
+   - Step 1 reads ONLY archive obs/var metadata and strictly control-cell rows
+     to construct cell-line basal control profiles (log1p(CP10k) over the full
+     transcriptome, restricted to matched axis genes, train-mean fill on
+     unmatched axis genes) and pre-outcome inputs. ZERO treated-cell expression
+     values enter inputs or predictions.
+   - Step 2 runs frozen Suite F and Suite I inference and writes cryptographic
+     SHA-256 seal r6plan/raw_pre_outcome_seal.json recording canonical paths for
+     ALL 22 input/prediction files, protocol SHA-256, source raw H5AD SHA-256s,
+     Suite I checkpoint hashes, and pipeline script hashes.
+   - Step 3 verifies the complete seal via verify_r6_seals.py (explicit
+     RuntimeError, never assert) BEFORE accessing any treated-cell expression.
+
+3. POST-SEAL OUTCOME RECONSTRUCTION (EXACTLY AS SPECIFIED)
+   - Full-transcriptome library-size normalization to 10,000 over ALL genes in
+     each raw h5ad file (retaining cells with total UMI library > 0), followed
+     strictly by log1p(CP10k) transformation BEFORE Mann-Whitney U testing.
+   - Two-sided asymptotic Mann-Whitney U test with tie correction and no
+     continuity correction against each cell line's full control pool across
+     all uniquely matched source-axis genes. Constant genes receive p = 1.
+   - Positive DE call: Benjamini-Hochberg FDR < 0.05 within the matched axis.
+   - Independent numerical cross-check against SciPy mannwhitneyu & BH (<1e-10).
+
+4. PRIMARY ESTIMANDS, INFERENCE, DECOMPOSITION & INTERVENTION
+   - Conditional-on-S estimand theta(S) = k * (P@k_E(m_Pk(S)) - P@k_E(m_Brier(S)))
+     evaluated strictly on disjoint E with paired cluster bootstrap (50,000
+     draws, EXACT locked seed = 20261216 with ZERO per-budget offset).
+   - Primary budget k = 10 across 6 primary study x pool pairs ({Norman19-Raw,
+     Sci-Plex3-Raw} x {F-9, F-4, I-5}), reporting BOTH nominal 95% CIs
+     (alpha = 0.05) AND 6-comparison Bonferroni CIs (alpha = 0.05/6, 99.17%).
+   - Declared subpools F-2 & I-4; secondary budgets k in {5, 20, 50, 100} with
+     within-pool Bonferroni CIs (alpha = 0.05/4, 98.75%).
+   - Complete registered reporting: P@k vs Brier, AP vs Brier, P@k vs AP, and
+     Delta Brier CIs; matched 5-seed Proposition 2.2 decomposition on BOTH S
+     and E (reporting Delta B, Delta R, S, A, signed A_{<=10}, A_{>10},
+     absolute top-10 order share, and normalized weight share w_{<=10}).
+   - Isolated S -> E monotone post-hoc calibration intervention: fit 2-param
+     Platt (logit p) and 3-param (logit p, log n) strictly-monotone (slope>0)
+     Brier calibrators strictly on S for m_P10(S), evaluate Brier and P@10
+     on E (auditing clipping-induced rank shifts), comparing against raw m_P10
+     and against m_Brier.
+   - Diagnostics: (i) post-hoc 100-split cluster-grouped selection stability;
+     (ii) Sci-Plex3-Raw distinct-ranking count per line, S->E context-only
+     empirical baseline, and 200-draw within-line drug-permutation test;
+     (iii) direct cross-study transfer of Tahoe's winning pairs onto full
+     unseen Raw cohorts.
+   - All positive, zero, and negative results reported verbatim without omission.
+================================================================================

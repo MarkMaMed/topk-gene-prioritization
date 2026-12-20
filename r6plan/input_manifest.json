@@ -1,0 +1,33 @@
+{
+  "utc_timestamp": "2026-12-15T08:18:21Z",
+  "note": "Pre-outcome input preparation. Control cells ONLY read; zero treated expression read.",
+  "studies": {
+    "norman19": {
+      "source_file": "${DATA_ROOT}/data/perturbench/norman19_processed.h5ad",
+      "source_sha256": "5e36bfa440c8ad1107a2559dcf3c760b596ccd6783902937f0b41722f061ef9b",
+      "n_rows": 101,
+      "n_select": 50,
+      "n_eval": 51,
+      "n_ctrl": 9702,
+      "measured_genes": 1538,
+      "median_n_eff": 397.9766729267569,
+      "inputs_npz_sha256": "754c55f312814977de7f0768347f8a09a79f380fa969778354abaaeebf0844b1"
+    },
+    "sciplex3": {
+      "source_file": "${DATA_ROOT}/data/perturbench/srivatsan20_highest_dose_processed.h5ad",
+      "source_sha256": "23457937f08c3dadd015e4c514234a960e13f60a658ee76b527c6b2b4600a1f8",
+      "n_drugs": 168,
+      "n_rows": 504,
+      "n_select_drugs": 84,
+      "n_eval_drugs": 84,
+      "n_ctrls_by_line": {
+        "a549": 4000,
+        "k562": 3935,
+        "mcf7": 4000
+      },
+      "measured_genes": 2295,
+      "median_n_eff": 235.9495938843765,
+      "inputs_npz_sha256": "5349ad384a8e05a2f73dd7b52fa12baaab54735b352d0c5e2b2daee7dc208088"
+    }
+  }
+}

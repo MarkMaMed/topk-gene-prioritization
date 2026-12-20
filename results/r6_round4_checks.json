@@ -1,0 +1,33 @@
+{
+  "norman19_condition_D_cell_matching": {
+    "n_ctrl_full": 11855,
+    "n_ctrl_sub": 11855,
+    "ctrl_indices_identical": true,
+    "n_perturbations": 101,
+    "n_perturbations_exact_cell_match": 101,
+    "all_cells_identical_in_condition_D": true,
+    "max_treated_count_diff": 0,
+    "min_sub_lib_kept_cells": 1777.0,
+    "eval_gene_intersection": 1486
+  },
+  "sciplex3_chembl_subset_prevalences": {
+    "chembl_grouped_resplit_162": {
+      "n_rows": 492,
+      "pos_rate_pct": 4.764932165116576,
+      "median_K": 75.0,
+      "empty_rows": 1
+    },
+    "strict_exclude_4_duplicate_chembl_160": {
+      "n_rows": 480,
+      "pos_rate_pct": 4.799290810748605,
+      "median_K": 73.0,
+      "empty_rows": 1
+    },
+    "exclude_cross_split_ruxolitinib_pair_162": {
+      "n_rows": 486,
+      "pos_rate_pct": 4.808378779838588,
+      "median_K": 75.5,
+      "empty_rows": 1
+    }
+  }
+}

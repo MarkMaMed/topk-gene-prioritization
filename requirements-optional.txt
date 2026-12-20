@@ -1,0 +1,3 @@
+# External prediction workflows only. Choose a torch wheel matching your hardware.
+-r requirements.txt
+torch>=2.0

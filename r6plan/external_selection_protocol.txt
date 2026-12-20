@@ -1,0 +1,121 @@
+================================================================================
+PAPER08 (IDENT-VC) REVISION R6 — PRE-LOCKED EXTERNAL VALIDATION PROTOCOL
+================================================================================
+Status: SEALED PRIOR TO ANY TARGET EXPRESSION LOADING OR DE CALL COMPUTATION
+Protocol ID: Paper08-R6-EXT-20261215
+Scope: External independent validation of budget-dependent model-selection
+reversal and held-out hit loss under strict selection/evaluation isolation.
+
+1. PUBLIC THIRD-PARTY MODEL OUTPUT BLOCKER (VERIFIED BEFORE PROTOCOL)
+   - Official Arc Institute PIE evaluation bundles (PIE_replogle_wdataset,
+     PIE_replogle_xdataset) distribute aggregate per-row CSV metrics only,
+     not per-gene binary DE probability matrices.
+   - VCBench (arXiv:2604.27646), Systema (Nature Biotechnology 44:1050-1059,
+     2026), and PerturBench evaluate continuous expression delta predictions
+     rather than calibrated binary DE probabilities on matched masks.
+   - Therefore, external validation uses (i) two untouched independent public
+     perturbation studies (Norman19 CRISPRa and Sci-Plex3 multi-line chemical)
+     not previously used in R1-R5 model selection, evaluated with (ii) BOTH
+     our frozen Replogle-Nadig source models (Suite F, exact match to Tahoe
+     pools) AND a brand-new architecture-diverse 5-model non-PIE baseline suite
+     trained exclusively on Replogle-Nadig source data (Suite I).
+   - Adamson and Tian fixed-shrinkage (O25) averages are explicitly excluded
+     from external validation of model-selection reversal and retained strictly
+     as order-preserving spread controls.
+
+2. INDEPENDENT EXTERNAL STUDIES & ELIGIBILITY RULES (LOCKED FROM METADATA ONLY)
+   A. Study E1 — Norman 2019 CRISPRa (PerturBench canonical release):
+      - File: ${DATA_ROOT}/data/perturbench/norman19_processed.h5ad
+      - Cell context: K562 (context_text key "k562").
+      - Perturbations: single-gene perturbations only (exclude "+" combinations
+        to avoid shared-gene leakage across hub components), >= 20 treated cells,
+        and strictly absent from Replogle-Nadig fit U cal (case-insensitive).
+      - Exact eligible count (verified from metadata): 101 single-gene targets,
+        9,702 controls, 1,538 unique gene symbols matching the 6,020-gene axis.
+      - Deterministic disjoint 50/50 split (Selection S vs Evaluation E):
+        Sort the 101 target symbols by SHA-256("Paper08-R6-Norman19|" + target):
+          Selection set S: first 50 targets (zero overlap with E).
+          Evaluation set E: remaining 51 targets (zero overlap with S).
+
+   B. Study E2 — Sci-Plex3 Chemical Screen (PerturBench canonical release):
+      - File: ${DATA_ROOT}/data/perturbench/srivatsan20_highest_dose_processed.h5ad
+      - Cell contexts: A549 (context_text key "CVCL_0023"), K562 ("k562"),
+        MCF7 (unmatched -> zero context vector).
+      - Perturbations: all chemical drugs with >= 20 treated cells in all 3
+        cell lines, strictly absent from Replogle-Nadig fit U cal, AND strictly
+        absent from Tahoe-100M base compound names (after lowercasing and
+        stripping parenthetical synonyms) to prevent cross-study drug overlap.
+      - Exact eligible count (verified from metadata): 168 strictly unseen
+        drugs x 3 cell lines = 504 rows, 2,295 unique gene symbols matching
+        the 6,020-gene axis. Controls: 4,000 (A549), 3,935 (K562), 4,000 (MCF7).
+      - Deterministic disjoint 50/50 compound-grouped split (S vs E):
+        Sort the 168 drug names by SHA-256("Paper08-R6-SciPlex3|" + drug):
+          Selection set S: first 84 drugs (252 rows, all 3 lines kept together).
+          Evaluation set E: remaining 84 drugs (252 rows, all 3 lines kept together).
+        Equal weight across the 3 cell lines; paired compound-cluster bootstrap
+        couples drugs jointly across all 3 lines.
+
+3. CANDIDATE MODEL POOLS (ZERO TARGET TRAINING OR TARGET LABEL ACCESS)
+   A. Suite F (Frozen R2/R5 Source-Trained Models, 5 seeds: 11, 23, 37, 53, 71):
+      - Pool F-9 (exact Table-1 9-method pool):
+        {Operator (O), O25 (H), Row BS (R), Logistic (L), Count only (I),
+         Row mean (F), Effect MLP (M), Attention (N), Direct MLP (B)}.
+      - Pool F-4 (4 independently trained neural architectures):
+        {Operator (O), Effect MLP (M), Attention (N), Direct MLP (B)}.
+      - Pool F-2 (Tahoe surviving-reversal pair):
+        {Operator (O), Direct MLP (B)}.
+
+   B. Suite I (Independent Non-PIE 5-Model Source Suite, trained ONLY on
+      Replogle-Nadig A.npz fit + cal splits, zero DepMap, zero target access):
+      - Pool I-5 (5 standard ML / virtual-cell architectures):
+        1. Ridge-Global: L2 multi-output ridge on |delta_p| + global source
+           Platt scaling (fixed linear baseline, Brier-uncalibrated under shift).
+        2. Ridge-RowBS: Same Ridge |delta_p| backbone + source Brier-minimizing
+           (score, log n) logistic recalibrator (rate/count-calibrated linear).
+        3. Kernel-Ret: Non-parametric cosine-similarity retrieval over source
+           perturbations (with context basal fallback when perturbation features
+           are zero) + source Brier-minimizing (score, log n) logistic head.
+        4. BCE-MLP: 2-layer feed-forward MLP trained with unweighted proper
+           binary cross-entropy on source DE labels (5 seeds: 11, 23, 37, 53, 71).
+        5. PosWt-MLP: Identical 2-layer MLP architecture trained with positive-
+           upweighted BCE (pos_weight = 10.0, 5 seeds), emphasizing top-ranked
+           positives at the cost of upward rate shift.
+      - Pool I-4 (4 distinct backbones excluding Ridge-RowBS post-hoc head):
+        {Ridge-Global, Kernel-Ret, BCE-MLP, PosWt-MLP}.
+
+4. OUTCOME RECONSTRUCTION (IDENTICAL TO R5; EXECUTED ONLY AFTER PREDICTION SEAL)
+   - Source counts: integer UMI matrix in layers['counts'].
+   - Normalization: per-cell library-size normalization to 10,000 over ALL
+     measured genes in the h5ad file (retaining cells with library > 0),
+     followed by log1p.
+   - Differential expression test: for each (perturbation, cell_line) row,
+     two-sided asymptotic Mann-Whitney U test with tie correction and no
+     continuity correction against the full cell-line control pool on the
+     matched unique gene intersection (1,538 Norman19; 2,295 Sci-Plex3).
+     Constant genes receive p = 1. Positive call: Benjamini-Hochberg FDR < 0.05
+     within the matched gene intersection.
+   - Independent numerical verification against SciPy mannwhitneyu & BH.
+
+5. PRE-LOCKED PRIMARY BUDGET, SECONDARY BUDGETS, COMPARISONS & INFERENCE
+   - Primary budget: k = 10 (held-out expected hits per 10 follow-up slots).
+   - Secondary budgets: k in {5, 20, 50, 100} (multiplicity-adjusted via
+     Bonferroni alpha = 0.05/4 within each study x pool).
+   - Primary comparisons (strictly isolated S -> E, reported for ALL 6 primary
+     study x pool pairs: {Norman19, Sci-Plex3} x {F-9, F-4, I-5}, plus F-2 & I-4
+     as declared subpool diagnostics):
+     * Select m_Brier = argmin_m Brier_S(m), m_AP = argmax_m AP_S(m),
+       m_P10 = argmax_m P@10_S(m) strictly on Selection set S (5-seed mean).
+     * Evaluate held-out extra hits per 10 slots strictly on disjoint E:
+       Delta Hits@10(m_P10, m_Brier) = 10 * (P@10_E(m_P10) - P@10_E(m_Brier)),
+       and Delta Hits@10(m_AP, m_Brier).
+     * Inference: paired cluster bootstrap strictly on E (50,000 draws,
+       seed = 20261216; resampling targets on Norman19, and resampling drugs
+       coupled jointly across all 3 cell lines on Sci-Plex3).
+   - Cross-study transfer check (Tahoe -> External, full unseen study):
+     * Evaluate Tahoe's pre-determined pairs (Attention vs Row BS; Direct MLP
+       vs Operator) on full unseen Norman19 (101 targets) and full unseen
+       Sci-Plex3 (168 drugs x 3 lines), with paired cluster 95% CIs.
+   - Reporting commitment: Report ALL point estimates, paired 95% CIs, zero
+     results (m_P10 == m_Brier), and negative results (P@10 selection losing
+     or tying hits on E) verbatim; narrow paper claims strictly to the evidence.
+================================================================================

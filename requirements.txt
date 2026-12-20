@@ -1,0 +1,6 @@
+numpy==2.4.6
+scipy==1.18.0
+matplotlib==3.11.1
+pandas==2.3.3
+h5py==3.16.0
+pytest==9.1.1

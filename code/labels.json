@@ -1,0 +1,79 @@
+{
+  "headers": {
+    "tab1_tahoe.tex": {
+      "Suite & Model & Brier & $R$ & $C$ & AP & P@10 & Hits@10 \\\\": "Set & Model & Brier & $R$ & $C$ & AP & P@10 & Hits \\\\"
+    },
+    "tab2_tahoe_selection.tex": {
+      "\\begingroup\\scriptsize": "\\begingroup\\footnotesize",
+      "Pool (Tahoe, in-study post-hoc) & Brier $\\to$ & AP $\\to$ & P@10 $\\to$ & 5$\\times$100 CV (range)$^\\dagger$ & 50/50 $\\mathcal{S}\\!\\to\\!\\mathcal{E}$ (95\\% CI) \\\\": "Candidate pool & Brier & AP & P@10 & CV mean [range] & Held-out gain [95\\% CI] \\\\"
+    },
+    "tabA_calib.tex": {
+      "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}llrrrrrrr@{}}": "\\begin{tabular*}{\\linewidth}{@{\\extracolsep{\\fill}}llrrrrrr@{}}",
+      "Cohort / Pool & Target & Raw $B$ & $m_B\\,B$ & Platt-2 $B$ ($\\Delta$ vs $m_B$, 95\\% CI) & Logit+$\\log n$ $B$ ($\\Delta$ vs $m_B$, 95\\% CI) & $\\Delta$P@10/AP & Jacc@10 \\\\": "Cohort / Pool & Pair & Raw $B$ & $B(m_B)$ & Platt-2 $B$ ($\\Delta$ vs $m_B$, 95\\% CI) & Logit+$\\log n$ $B$ ($\\Delta$ vs $m_B$, 95\\% CI) & $\\Delta$P@10/AP & Jaccard \\\\"
+    },
+    "tabA_controls.tex": {
+      "Control experiment & Cohort & Rows (Empty / $N$) & $\\Delta$Brier ($\\times 10^{-3}$) & 95\\% Paired CI ($\\times 10^{-3}$) & $\\Delta$P@10 \\\\": "Control experiment & Cohort & Empty / $N$ & $\\Delta$Brier ($\\times 10^{-3}$) & 95\\% CI ($\\times 10^{-3}$) & $\\Delta$P@10 \\\\"
+    },
+    "tabA_ext_secondary.tex": {
+      "\\begingroup\\scriptsize\\setlength{\\tabcolsep}{3.0pt}\\renewcommand{\\arraystretch}{1.06}": "\\begingroup\\footnotesize\\setlength{\\tabcolsep}{3.0pt}\\renewcommand{\\arraystretch}{1.06}",
+      "\\multicolumn{5}{l}{\\textbf{Panel A: Secondary follow-up budgets $\\Delta$Hits@$k$ ($\\mathrm{P@}k$ vs.\\ Brier, Bonferroni 98.75\\% CI, $\\alpha=0.05/4$)}} \\\\": "\\multicolumn{5}{l}{\\textbf{A\\quad Additional hits at four other budgets (98.75\\% CI)}} \\\\",
+      "\\multicolumn{4}{l}{\\textbf{Panel B: $k=10$ AP comparisons (nominal 95\\% CI) and post-hoc 100-split stability}} \\\\": "\\multicolumn{4}{l}{\\textbf{B\\quad Selection by AP at $k=10$ (95\\% CI) and stability across 100 splits}} \\\\",
+      "Cohort / Pool & AP $-$ Brier ($\\Delta$Hits@10) & P@10 $-$ AP ($\\Delta$Hits@10) & 100-split Median [IQR] (\\% $> 0$) \\\\": "Cohort / Pool & AP $-$ Brier ($\\Delta$Hits@10) & P@10 $-$ AP ($\\Delta$Hits@10) & Median [IQR] (\\% $> 0$) \\\\"
+    },
+    "tabA_pb_sensitivity.tex": {
+      "Audit / Condition (seed 20261216) & Gene / Cluster Scope & Pos.\\% & F-9 $\\Delta$H@10 & F-4 $\\Delta$H@10 & I-5 $\\Delta$H@10 & A$-$R / D$-$O \\\\": "Study and condition & Genes and groups & DE rate & F-9 $\\Delta$H@10 & F-4 $\\Delta$H@10 & I-5 $\\Delta$H@10 & A$-$R / D$-$O \\\\"
+    },
+    "tabA_prop22_se.tex": {
+      "\\begingroup\\scriptsize": "\\begingroup\\footnotesize",
+      "Cohort / Pool (P@10$-$Brier) & Split & $\\Delta B$ & $\\Delta R$ & $S$ & $A$ & $A_{\\le 10}$ & $A_{>10}$ & $\\frac{\\sum_{k\\le 10}|c_k|}{\\sum |c_k|}$\\% & $\\tilde w_{\\le 10}$\\% \\\\": "Study and pair & Split & $\\Delta B$ & $\\Delta R$ & $S$ & $A$ & $A_{\\le 10}$ & $A_{>10}$ & Abs. share & $\\tilde w_{\\le 10}$ \\\\"
+    },
+    "tabA_sym_calib.tex": {
+      "\\begingroup\\scriptsize": "\\begingroup\\footnotesize",
+      "Cohort / Pool & Calibrator & Raw ($m_B \\to m_{\\mathrm{P@10}}$) & Cal-All Brier $\\to$ & $\\Delta$Hits@10 (P@10$\\to$Cal $-$ CalAll$\\to$B) & 95\\% CI & $\\Delta B_{\\mathcal{E}}\\!\\times\\!10^3$ \\\\": "Cohort / Pool & Calibrator & Original ($m_B\\to m_{10}$) & Calibrated Brier choice & $\\Delta$Hits@10 & 95\\% CI & $\\Delta B_{\\mathcal{E}}\\!\\times\\!10^3$ \\\\"
+    },
+    "tabA_tahoe_sweep.tex": {
+      "\\begingroup\\scriptsize": "\\begingroup\\footnotesize",
+      "$k$ & Attention & Op./Row BS & Direct MLP & Effect MLP & Count only & $\\Delta$P (Op$-$Dir, pp) & $\\Delta$Hits (Attn$-$RBS) & $\\Delta$Hits (Dir$-$Op) \\\\": "$k$ & Attention & Op / RBS & Direct MLP & Effect MLP & Count only & $\\Delta$P (Op$-$Dir, pp) & $\\Delta$Hits (Attn$-$RBS) & $\\Delta$Hits (Dir$-$Op) \\\\"
+    }
+  },
+  "labels": {
+    "tab1_tahoe.tex": {
+      "\\textbf{Row BS} (Brier)": "\\textbf{Row BS}",
+      "\\textbf{Attention} (P@10)": "\\textbf{Attention}",
+      "Ridge-Global (AP)": "Ridge-Global",
+      "\\textbf{Ridge-RowBS} (Brier)": "\\textbf{Ridge-RowBS}",
+      "\\textbf{PosWt-MLP} (P@10)": "\\textbf{PosWt-MLP}"
+    },
+    "tab2_tahoe_selection.tex": {
+      "F-2 (Op, Direct MLP)": "F-2 (two models)",
+      "F-4 (4 trained archs)": "F-4 (four architectures)",
+      "F-9 (Table 1 nine)": "F-9 (all F forecasts)",
+      "I-5 (5 non-PIE variants)": "I-5 (all I forecasts)",
+      "I-4 (4 distinct backbones)": "I-4 (one ridge variant)"
+    },
+    "tabA_controls.tex": {
+      "Rate recalibration (O $-$ Row BS)": "Rate recalibration (Op $-$ Row BS)",
+      "Tahoe (6 lines, 379 cmpds)": "Tahoe (6 lines, 379 compounds)",
+      "Spread shrinkage (O25 $-$ O)": "Spread shrinkage (O25 $-$ Op)"
+    },
+    "tabA_pb_sensitivity.tex": {
+      "NormRaw (A) Full raw": "NormRaw (A) Original",
+      "5,802g; full lib/BH": "5,802 genes, full BH",
+      "1,486g; raw calls": "1,486 genes, raw calls",
+      "1,486g; full lib; sub BH": "1,486 genes, subset BH",
+      "NormRaw (D) Sub BH+lib": "NormRaw (D) Library",
+      "1,486g; 5,289g lib": "5,289-gene library",
+      "PB Norman19 (full pipe.)": "PB Norman19 (processed)",
+      "1,538g; 9,702 ctrls; PB": "1,538 genes, 9,702 ctrls",
+      "82/82 ent.; 5,793g": "82/82 entries",
+      "SciPRaw ChEMBL resplit": "SciPRaw regrouped",
+      "81/81 cl. (162)": "81/81 groups",
+      "SciPRaw excl.\\ 4 dup.": "Remove four entries",
+      "79/81 cl. (160)": "79/81 groups",
+      "SciPRaw excl.\\ Ruxol.": "Remove Ruxolitinib pair",
+      "81/81 ent. (162)": "81/81 entries",
+      "PB Sci-Plex3 (full pipe.)": "PB Sci-Plex3 (processed)",
+      "2,295g; 168 drugs; PB": "2,295 genes, 168 drugs"
+    }
+  }
+}

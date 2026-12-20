@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and record the commit used for the analysis."
+type: software
+title: "Selecting Virtual Cell Models for Top-k Gene Prioritization"
+authors:
+  - family-names: Ma
+    given-names: Ziang
+  - family-names: Liu
+    given-names: Kunpeng

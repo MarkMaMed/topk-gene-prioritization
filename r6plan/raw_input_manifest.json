@@ -1,0 +1,37 @@
+{
+  "utc_timestamp": "2026-12-15T11:24:57Z",
+  "note": "Pre-outcome full-transcriptome raw input preparation. Control cells ONLY read; zero treated expression read.",
+  "studies": {
+    "norman19_raw": {
+      "source_file": "./data/NormanWeissman2019_filtered.h5ad",
+      "source_sha256": "efde6f5301fe256725dce1d980f37bd96a13481a9a16135515897368e631affc",
+      "full_transcriptome_genes": 33694,
+      "measured_genes": 5802,
+      "n_rows": 101,
+      "n_select": 50,
+      "n_eval": 51,
+      "n_ctrl": 11855,
+      "median_n_eff": 477.92358131627947,
+      "inputs_npz_sha256": "91438fac29889666859f5d765bf8b559375d5684186a0ceb08fd9fc32d341748"
+    },
+    "sciplex3_raw": {
+      "source_file": "./data/SrivatsanTrapnell2020_sciplex3.h5ad",
+      "source_sha256": "bde2420ce24c8aad00d4b0fcbeb0351334e7cd6945d06030ce47be6bcc63b35f",
+      "full_transcriptome_genes": 110984,
+      "measured_genes": 5793,
+      "n_drugs_ge20_all3": 188,
+      "n_excluded_tahoe_sym": 24,
+      "n_drugs": 164,
+      "n_rows": 492,
+      "n_select_drugs": 82,
+      "n_eval_drugs": 82,
+      "n_ctrls_by_line_24h": {
+        "A549": 3773,
+        "K562": 3935,
+        "MCF7": 7786
+      },
+      "median_n_eff": 222.37705297341353,
+      "inputs_npz_sha256": "04f73a3285b67ae99d59b909ffc777e6ed258f749d04e548662a35ab134fb883"
+    }
+  }
+}
