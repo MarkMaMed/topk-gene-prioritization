@@ -7,3 +7,4 @@ authors:
     given-names: Ziang
   - family-names: Liu
     given-names: Kunpeng
+repository-code: "https://github.com/MarkMaMed/topk-gene-prioritization"
